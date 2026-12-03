@@ -14,18 +14,18 @@ def rev {α : Type} : List α → List α
 
 def len {α : Type} : List α → Nat
   | [] => 0
-  | _ :: xs => 1 + len xs
+  | _ :: xs => len xs + 1
 
 theorem len_app {α : Type} (xs ys : List α) :
-  len (app xs ys) = len xs + len ys := by
-    induction xs with
-    | nil =>
-      rw [app, len]
-      omega
-    | cons x xs ih =>
-      rw [app, len]
-      rw [len]
-      omega
+    len (app xs ys) = len xs + len ys := by
+  induction xs with
+  | nil =>
+    rw [app, len]
+    omega
+  | cons x xs ih =>
+    rw [app, len]
+    rw [len]
+    omega
 
 theorem app_nil {α : Type} (xs : List α) : app xs [] = xs := by
   induction xs with
@@ -34,7 +34,7 @@ theorem app_nil {α : Type} (xs : List α) : app xs [] = xs := by
     rw [app, h]
 
 theorem app_assoc {α : Type} (xs ys zs : List α) :
-  app (app xs ys) zs = app xs (app ys zs) := by
+    app (app xs ys) zs = app xs (app ys zs) := by
   induction xs with
   | nil =>
     repeat rw [app]
@@ -44,7 +44,7 @@ theorem app_assoc {α : Type} (xs ys zs : List α) :
 
 
 theorem rev_app {α : Type} (xs ys : List α) :
-  rev (app xs ys) = app (rev ys) (rev xs) := by
+    rev (app xs ys) = app (rev ys) (rev xs) := by
   induction xs with
   | nil =>
     rw [app, rev, app_nil]
@@ -57,14 +57,7 @@ theorem rev_rev {α : Type} (xs : List α) : rev (rev xs) = xs := by
   | nil =>
     repeat rw [rev]
   | cons x xs hx =>
-    rw [rev]
-    induction xs with
-    | nil =>
-      rw [rev, app]
-      repeat rw [rev]
-      rw [app]
-    | cons y ys hy =>
-      rw [rev_app, hx, rev, rev, app, app, app]
+    rw [rev, rev_app, hx, rev, rev, app, app, app]
 
 inductive Tree (α : Type) where
   | leaf
