@@ -3,3 +3,4 @@
 import Boa.Warmup
 import Boa.Arith
 import Boa.Stack
+import Boa.Stores
