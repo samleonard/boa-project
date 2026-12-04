@@ -1,7 +1,21 @@
 namespace Boa
 
 set_option pp.fieldNotation false
+/-
+| num n => sorry
+| var x => sorry
+| neg e => sorry
+| add e₁ e₂ => sorry
+| sub e₁ e₂ => sorry
+| mul e₁ e₂ => sorry
 
+| .num n => sorry
+| .var x => sorry
+| .neg e => sorry
+| .add e₁ e₂ => sorry
+| .sub e₁ e₂ => sorry
+| .mul e₁ e₂ => sorry
+-/
 
 inductive Expr where
   | num (n : Int)
