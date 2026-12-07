@@ -1,5 +1,5 @@
-import Boa.Arith
-namespace Boa
+import Boa.Intro.Arith
+namespace Boa.Arith
 
 inductive Instr where
   | push (n : Int)
@@ -123,4 +123,4 @@ theorem exec_of_height (env : Env) (is : List Instr) (s : List Int) (m : Nat)
           simp [exec]
           exact ih _ h
 
-end Boa
+end Boa.Arith

@@ -1,5 +1,5 @@
-import Boa.Arith
-namespace Boa
+import Boa.Intro.Arith
+namespace Boa.Arith
 
 def update (env : Env) (x : String) (v : Int) : Env :=
     fun y => if y = x then v else env y
@@ -67,4 +67,4 @@ theorem eval_subst (env : Env) (x : String) (e' e : Expr) :
   | neg _ ih => simp [eval, subst, ih]
   | _ _ _ ih₁ ih₂ => simp [eval, subst, ih₁, ih₂]
 
-end Boa
+end Boa.Arith
