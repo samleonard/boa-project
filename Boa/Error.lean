@@ -138,6 +138,8 @@ theorem eval_mkUnOp (σ : Store) (op : UnOp) (e : Expr) :
     | error => simp [eval, bind, Except.bind, h]
   | _ => simp [eval, bind, Except.bind]
 
+#check Eq
+
 def mkBinOp : BinOp → Expr → Expr → Expr
   | op, .lit v₁, .lit v₂ => match evalBinOp op v₁ v₂ with
     | .ok v' => .lit v'
